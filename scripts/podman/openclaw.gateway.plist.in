@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  OpenClaw gateway — macOS launchd Launch Agent (rootless Podman)
+  Installed by setup-podman-mac.sh into ~/Library/LaunchAgents/
+  {{RUN_SCRIPT}} and {{CURRENT_HOME}} are replaced at install time.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.openclaw.gateway</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>{{RUN_SCRIPT}}</string>
+    <string>launch</string>
+  </array>
+
+  <!-- Start when the user logs in and restart if it exits unexpectedly. -->
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <!-- Restart on crash, but not on clean exit (e.g. manual podman stop). -->
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>{{CURRENT_HOME}}/Library/Logs/openclaw-gateway.log</string>
+  <key>StandardErrorPath</key>
+  <string>{{CURRENT_HOME}}/Library/Logs/openclaw-gateway.log</string>
+
+  <!--
+    PATH must include the Homebrew prefix so `podman` resolves correctly.
+    Intel Macs use /usr/local/bin; Apple Silicon uses /opt/homebrew/bin.
+    Both are listed so the plist works on either architecture.
+  -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>{{CURRENT_HOME}}</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+</dict>
+</plist>

@@ -68,7 +68,7 @@ fi
 # On macOS all containers run inside a Podman Machine Linux VM.
 ensure_machine_running() {
   local running
-  running="$(podman machine list --format '{{.Running}}' 2>/dev/null | grep -c "true" || true)"
+  running="$(podman machine list --format '{{.Running}}' 2>/dev/null | grep -ci "true" || true)"
   if [[ "$running" -eq 0 ]]; then
     local machine_count
     machine_count="$(podman machine list --format '{{.Name}}' 2>/dev/null | wc -l | tr -d ' ')"

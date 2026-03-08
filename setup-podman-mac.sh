@@ -96,7 +96,7 @@ if [[ "$MACHINE_COUNT" -eq 0 ]]; then
   podman machine init
 fi
 
-MACHINE_RUNNING="$(podman machine list --format '{{.Running}}' 2>/dev/null | grep -c "true" || true)"
+MACHINE_RUNNING="$(podman machine list --format '{{.Running}}' 2>/dev/null | grep -ci "true" || true)"
 if [[ "$MACHINE_RUNNING" -eq 0 ]]; then
   echo "Starting Podman Machine..."
   podman machine start
